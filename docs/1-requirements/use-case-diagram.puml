@@ -1,0 +1,28 @@
+@startuml use-case-diagram
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Learner" as L
+actor "Instructor" as I
+
+rectangle "DriveSlot" {
+  usecase "Find Free Slot" as UC1
+  usecase "Book Lesson" as UC2
+  usecase "Cancel Lesson" as UC3
+  usecase "Publish Free Slots" as UC4
+  usecase "Confirm Lesson" as UC5
+  usecase "Record Lesson Result" as UC6
+}
+
+actor "SMS\nService" as SMS <<system>>
+
+L -- UC1
+L -- UC2
+L -- UC3
+I -- UC4
+I -- UC5
+I -- UC6
+UC2 -- SMS
+UC3 -- SMS
+UC5 -- SMS
+@enduml
